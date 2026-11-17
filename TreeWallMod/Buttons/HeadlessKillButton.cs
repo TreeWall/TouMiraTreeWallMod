@@ -68,7 +68,7 @@ namespace TreeWallMod.Buttons
 
         public override bool Enabled(RoleBehaviour? role)
         {
-            if (PlayerControl.LocalPlayer.TryGetModifier<HeadlessModifier>(out var headless) && headless.Dead && headless.KillButton)
+            if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.TryGetModifier<HeadlessModifier>(out var headless) && headless.Dead && headless.KillButton)
             {
                 return true;
             }

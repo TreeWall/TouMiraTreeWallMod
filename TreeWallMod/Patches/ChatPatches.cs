@@ -80,13 +80,13 @@ namespace TreeWallMod.Patches
         [HarmonyPatch(typeof(ChatController), nameof(ChatController.UpdateChatMode))]
         public static void UpdateChatModePostfix(ChatController __instance)
         {
-            if (PlayerControl.LocalPlayer.HasModifier<MarksmanSuppressedModifier>() && MeetingHud.Instance)
+            if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.HasModifier<MarksmanSuppressedModifier>() && MeetingHud.Instance)
             {
                 __instance.freeChatField.SetVisible(false);
                 __instance.quickChatField.SetVisible(false);
             }
 
-            if (PlayerControl.LocalPlayer.HasModifier<MarksmanSuppressedModifier>() && !MeetingHud.Instance && PlayerControl.LocalPlayer.Data.IsDead)
+            if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.HasModifier<MarksmanSuppressedModifier>() && !MeetingHud.Instance && PlayerControl.LocalPlayer.Data.IsDead)
             {
                 __instance.freeChatField.SetVisible(true);
                 __instance.quickChatField.SetVisible(true);
