@@ -27,7 +27,7 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
             }
             var marksman = role as MarksmanRole;
 
-            return base.Enabled(role) && marksman.WarpMarking == MarksmanWarpState.Warp && marksman.UnlockedAbilities.Contains(MarksmanAbility.Warp);
+            return base.Enabled(role) && marksman!.WarpMarking == MarksmanWarpState.Warp && marksman.UnlockedAbilities.Contains(MarksmanAbility.Warp);
         }
 
         protected override void OnClick()

@@ -38,7 +38,7 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
             }
             var marksman = role as MarksmanRole;
 
-            return base.Enabled(role) && marksman.UnlockedAbilities.Contains(MarksmanAbility.SmokeBomb);
+            return base.Enabled(role) && marksman!.UnlockedAbilities.Contains(MarksmanAbility.SmokeBomb);
         }
 
         protected override void OnClick()

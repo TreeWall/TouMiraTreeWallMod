@@ -57,7 +57,7 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
             }
             var marksman = role as MarksmanRole;
 
-            return base.Enabled(role) && (marksman.UnlockedAbilities.Contains(MarksmanAbility.Vanish));
+            return base.Enabled(role) && (marksman!.UnlockedAbilities.Contains(MarksmanAbility.Vanish));
         }
 
         public override void ClickHandler()

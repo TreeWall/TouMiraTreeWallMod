@@ -42,7 +42,7 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
             var marksman = role as MarksmanRole;
             var alivePlayers = PlayerControl.AllPlayerControls.ToArray().Count(x => !x.HasDied());
 
-            return base.Enabled(role) && marksman.UnlockedAbilities.Contains(MarksmanAbility.Dismantle) && alivePlayers > 5;
+            return base.Enabled(role) && marksman!.UnlockedAbilities.Contains(MarksmanAbility.Dismantle) && alivePlayers > 5;
         }
 
         protected override void OnClick()
