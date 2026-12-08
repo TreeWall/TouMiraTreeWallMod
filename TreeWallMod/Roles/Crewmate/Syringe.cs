@@ -26,6 +26,7 @@ namespace TreeWallMod.Roles.Crewmate
         public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
         public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
         public DoomableType DoomHintType => DoomableType.Fearmonger;
+        public override bool IsAffectedByComms => false;
 
         public bool CanBeTraitor => false;
         public bool CanBeCrewpostor => false;

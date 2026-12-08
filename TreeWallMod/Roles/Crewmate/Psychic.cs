@@ -21,6 +21,7 @@ namespace TreeWallMod.Roles.Crewmate
         public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
         public RoleAlignment RoleAlignment => RoleAlignment.CrewmateKilling;
         public DoomableType DoomHintType => DoomableType.Relentless;
+        public override bool IsAffectedByComms => false;
 
         private List<PsychicKillerInfo> killers = new();
 

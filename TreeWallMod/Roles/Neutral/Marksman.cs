@@ -45,8 +45,9 @@ namespace TreeWallMod.Roles.Neutral
 		public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
 		public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 		public DoomableType DoomHintType => DoomableType.Insight;
+        public override bool IsAffectedByComms => false;
 
-		public string GetAdvancedDescription()
+        public string GetAdvancedDescription()
 		{
 			return
 				MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}.WikiDescription") +
@@ -82,15 +83,6 @@ namespace TreeWallMod.Roles.Neutral
 					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Supressor", "Supressor"),
 						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Supressor.WikiDescription"),
 						TWNeutAssets.MarksmanSuppressedSprite),
-					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover", "Dualscover"),
-						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover.WikiDescription"),
-						TWNeutAssets.MarksmanDiscoverSprite),
-					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover", "Dualscover"),
-						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover.WikiDescription"),
-						TWNeutAssets.MarksmanDiscoverSprite),
-					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover", "Dualscover"),
-						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover.WikiDescription"),
-						TWNeutAssets.MarksmanDiscoverSprite),
 					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover", "Dualscover"),
 						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dualscover.WikiDescription"),
 						TWNeutAssets.MarksmanDiscoverSprite),
