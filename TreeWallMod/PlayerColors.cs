@@ -20,7 +20,7 @@ namespace TreeWallMod
 
         public static VariableColor WeirdRainbow { get; } =
             new("Weird Rainbow",
-                t => new Color(MathUtilities.PingPong(t, 1f, 0.1093f), MathUtilities.PingPong(t, 1f, 0.9973f), MathUtilities.PingPong(t, 1f, 0.3511f)),
+                t => new Color(MathUtilities.PingPong(t, 1f, 0.05465f), MathUtilities.PingPong(t, 1f, 0.49865f), MathUtilities.PingPong(t, 1f, 0.17555f)),
                 CustomColorBrightness.Lighter);
 
     }

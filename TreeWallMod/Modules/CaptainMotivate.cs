@@ -6,16 +6,23 @@ using TownOfUs.Modules.RainbowMod;
 using UnityEngine;
 using TreeWallMod.TWAssets;
 using Object = UnityEngine.Object;
+using MiraAPI.Colors;
+using Reactor.Utilities.Extensions;
+using MiraAPI.Utilities;
+using System.Text.RegularExpressions;
 
 namespace TreeWallMod.Modules
 {
 	public sealed class CaptainMotivate: IDisposable
 	{
 		private readonly GameObject gameobject;
+		private readonly PlayerControl _sender;
+		private static readonly Regex RichTags = new(@"<[^>]*>", default, Regex.InfiniteMatchTimeout);
 
-		private CaptainMotivate(GameObject obj)
+		private CaptainMotivate(GameObject obj, PlayerControl sender)
 		{
 			gameobject = obj;
+			_sender = sender;
 		}
 
 		public static CaptainMotivate Spawn(PlayerControl sender, string msg)
@@ -60,7 +67,7 @@ namespace TreeWallMod.Modules
 			notif.SetActive(true);
 			SoundManager.Instance.PlaySound(TWAssets.TWAssets.NotificationSound.LoadAsset(), false, 1).pitch = 0.5f + sender.PlayerId / 15f;
 
-			var capMotivate = new CaptainMotivate(notif);
+			var capMotivate = new CaptainMotivate(notif, sender);
 			Coroutines.Start(capMotivate.CoAppear());
 
 			return capMotivate;
@@ -68,6 +75,7 @@ namespace TreeWallMod.Modules
 
 		private IEnumerator CoAppear(float duration = 5f)
 		{
+			
 			var elapsed = 0f;
 			while (elapsed < duration)
 			{
@@ -76,6 +84,19 @@ namespace TreeWallMod.Modules
 				{
 					yield break;
 				}
+
+				var colorId = _sender.cosmetics.ColorId;
+
+				if (PaletteManager.IsVariable(colorId))
+				{
+					var color = PaletteManager.GetMainColor(colorId);
+					var str = color.ToHtmlStringRGBA();
+					gameobject.transform.GetChild(0).gameObject.transform.GetChild(0).gameObject.
+						GetComponent<TextMeshPro>().text = "<color=#" + str + ">" + RichTags.Replace(_sender.name, string.Empty);
+					gameobject.transform.GetChild(0).gameObject.transform.GetChild(0).gameObject.
+						GetComponent<TextMeshPro>().outlineColor = color.DarkenAbsolute(0.5f);
+				}
+
 				yield return null;
 			}
 
