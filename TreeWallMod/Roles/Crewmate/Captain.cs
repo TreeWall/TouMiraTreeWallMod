@@ -59,9 +59,9 @@ namespace TreeWallMod.Roles.Crewmate
 					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Reveal", "Reveal"),
 						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Reveal.WikiDescription"),
 						TWCrewAssets.CaptainRevealSprite),
-                    new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Reveal", "Reveal"),
-                        MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Reveal.WikiDescription"),
-                        TWCrewAssets.CaptainRevealSprite),
+                    new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Motivate", "Motivate"),
+                        MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Motivate.WikiDescription"),
+                        TWCrewAssets.CaptainMotivateSprite),
                 };
 
 				return abilities;
@@ -104,7 +104,7 @@ namespace TreeWallMod.Roles.Crewmate
             {
                 var opts = OptionGroupSingleton<CaptainOptions>.Instance;
 
-                if (opts.CaptainReveal.Value == (int)CaptainRevealType.NoTasks)
+                if (opts.CaptainReveal.Value == CaptainRevealType.NoTasks)
                 {
                     if (TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound > opts.MeetingsNeeded)
                     {

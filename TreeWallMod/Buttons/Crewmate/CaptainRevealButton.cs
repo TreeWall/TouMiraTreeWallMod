@@ -32,7 +32,7 @@ namespace TreeWallMod.Buttons.Crewmate
 			var opts = OptionGroupSingleton<CaptainOptions>.Instance;
 
 			bool conditionMet = false;
-			if (opts.CaptainReveal.Value == (int)CaptainRevealType.NoTasks && TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound > opts.MeetingsNeeded)
+			if (opts.CaptainReveal.Value == CaptainRevealType.NoTasks && TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound > opts.MeetingsNeeded)
 			{
 				conditionMet = true;
 			}

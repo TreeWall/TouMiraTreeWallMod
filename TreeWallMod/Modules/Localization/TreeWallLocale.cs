@@ -6,7 +6,7 @@ namespace TreeWallMod.Modules.Localization
     {
         public static void Register()
         {
-            MiraLocaleManager.Register(TreeWallModPlugin.Id);
+            MiraLocaleManager.Register(TreeWallModPlugin.Id, TreeWallModPlugin.Name, TreeWallModPlugin.TWAssembly);
         }
 
         //      internal static ManualLogSource LocaleLogger { get; } = BepInEx.Logging.Logger.CreateLogSource("ExampleLocale");

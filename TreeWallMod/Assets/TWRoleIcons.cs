@@ -8,12 +8,12 @@ namespace TreeWallMod.TWAssets
         private const string ShortPath = "TreeWallMod.Resources.RoleIcons";
 
         // crew
-        public static LoadableAsset<Sprite> Runner { get; } = new LoadableResourceAsset($"{ShortPath}.Runner.png");
-        public static LoadableAsset<Sprite> Psychic { get; } = new LoadableResourceAsset($"{ShortPath}.Psychic.png");
-        public static LoadableAsset<Sprite> Syringe { get; } = new LoadableResourceAsset($"{ShortPath}.Syringe.png");
-        public static LoadableAsset<Sprite> Captain { get; } = new LoadableResourceAsset($"{ShortPath}.Captain.png");
+        public static LoadableAsset<Sprite> Runner { get; } = new LoadableResourceAsset($"{ShortPath}.Runner.png", TreeWallModPlugin.TWAssembly);
+        public static LoadableAsset<Sprite> Psychic { get; } = new LoadableResourceAsset($"{ShortPath}.Psychic.png", TreeWallModPlugin.TWAssembly);
+        public static LoadableAsset<Sprite> Syringe { get; } = new LoadableResourceAsset($"{ShortPath}.Syringe.png", TreeWallModPlugin.TWAssembly);
+        public static LoadableAsset<Sprite> Captain { get; } = new LoadableResourceAsset($"{ShortPath}.Captain.png", TreeWallModPlugin.TWAssembly);
 
         // neutral
-        public static LoadableAsset<Sprite> Marksman { get; } = new LoadableResourceAsset($"{ShortPath}.Marksman.png");
+        public static LoadableAsset<Sprite> Marksman { get; } = new LoadableResourceAsset($"{ShortPath}.Marksman.png", TreeWallModPlugin.TWAssembly);
     }
 }
