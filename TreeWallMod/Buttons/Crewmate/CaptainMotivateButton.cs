@@ -44,15 +44,16 @@ namespace TreeWallMod.Buttons.Crewmate
 			"Good Vibes Only!",
 			"Everyone is still Alive. No One is Dead.",
 			"I am GOOD at being Captain, okay? AND I'm good at being Alive, AND I'm ESPECIALLY Good at being both at once!",
-			"The First one to complete tasks gets a Candy!",
+			"The First one to complete all their tasks gets a Candy!",
 			"Killing is not Mira Approved and will result in suspension of pay and/or termination of employment!",
 			"Voting on 7 is not Mira Approved!",
 			"Voting on 4 is not Mira Approved!",
 			"Everyone Loves Purple!",
-			"SUS",
+            "<size=200%>SUS</size>",
 			"Framing Crewmates is not Mira Approved!",
 			"Friendship is not meant to be crushed!",
-            "The crew is the most valuable resource we have!  Besides the ore+, the raw materials of the ship and this clipboard\r\nOnly use Mira approved ammunitions",
+            "The crew is the most valuable resource we have!\nBesides the ore+, the raw materials of the ship and this clipboard",
+            "Only use Mira approved ammunitions!"
         };
 
 		public static List<string> PhrasesSkeld = new List<string>{
@@ -89,7 +90,7 @@ namespace TreeWallMod.Buttons.Crewmate
 			"Diamond Ruby Emeral- wait, or was it a Coin? God Damn it",
 			"Remember to put all those firearms back",
 			"No stealing from the gold pile thats sitting out in the open!",
-			"*Starts doing the distraction dance*",
+			"*Starts dancing*",
 			"Wait, does that wires panel not have any wires!?",
 			"Why does my burger have 3 lettuce and no patties?",
 			"No playing pool on Company Time!",

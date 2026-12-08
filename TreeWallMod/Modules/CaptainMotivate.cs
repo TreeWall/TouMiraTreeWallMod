@@ -53,6 +53,7 @@ namespace TreeWallMod.Modules
 			string str = ColorUtility.ToHtmlStringRGB(Palette.TextColors[sender.cosmetics.ColorId]);
 			nameText.GetComponent<TextMeshPro>().text = "<color=#" + str + ">" + (string.IsNullOrEmpty(sender.name) ? "..." : sender.name);
 			nameText.GetComponent<TextMeshPro>().outlineColor = Palette.TextOutlineColors[sender.cosmetics.ColorId];
+			nameText.GetComponent<TextMeshPro>().outlineWidth = 0.3f;
 
 			colorblindText.GetComponent<TextMeshPro>().text = sender.gameObject.transform.GetChild(4).GetChild(1).GetComponent<TextMeshPro>().text;
 
