@@ -6,6 +6,7 @@ using System.Text;
 using TownOfUs.Buttons;
 using TreeWallMod.Options.Modifiers;
 using UnityEngine;
+using static Il2CppSystem.Globalization.CultureInfo;
 
 namespace TreeWallMod.Modules
 {
@@ -174,6 +175,23 @@ namespace TreeWallMod.Modules
 
             body.transform.localEulerAngles = ogBodyRot;
             cosmetics.transform.localEulerAngles = ogCosmeticsRot;
+        }
+
+        public static void Message(object data)
+        {
+            Logger<TreeWallModPlugin>.Message($"[{DateTime.Now.TimeOfDay}]: {data}");
+        }
+        public static void Info(object data)
+        {
+            Logger<TreeWallModPlugin>.Info($"[{DateTime.Now.TimeOfDay}]: {data}");
+        }
+        public static void Error(object data)
+        {
+            Logger<TreeWallModPlugin>.Error($"[{DateTime.Now.TimeOfDay}]: {data}");
+        }
+        public static void Warning(object data)
+        {
+            Logger<TreeWallModPlugin>.Warning($"[{DateTime.Now.TimeOfDay}]: {data}");
         }
     }
 }
