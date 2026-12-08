@@ -318,7 +318,7 @@ namespace TreeWallMod.Buttons.Crewmate
 
         public override bool CanUse()
         {
-            return base.CanUse();
+            return base.CanUse() && !TWHelpers.CommsActive();
         }
 
 		protected override void OnClick()

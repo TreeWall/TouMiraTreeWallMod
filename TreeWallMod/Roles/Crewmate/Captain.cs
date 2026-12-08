@@ -39,7 +39,6 @@ namespace TreeWallMod.Roles.Crewmate
 		public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
 		public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 		public DoomableType DoomHintType => DoomableType.Perception;
-        public override bool IsAffectedByComms => true;
 
 		public bool Revealed { get; set; } = false;
 
