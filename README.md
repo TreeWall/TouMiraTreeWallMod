@@ -157,7 +157,8 @@ You can stretch.
 
 |Game Version|Mod Version|Town Of Us: Mira|Download Link|
 |-|-|-|-|
-|19.0.x|1.0.1-beta-1|1.7.9-beta1|[v1.0.1-beta-1](https://github.com/TreeWall/TouMiraTreeWallMod/releases/tag/v1.0.1-beta-1)|
+|19.0.0|1.0.2-beta-1|1.7.9-beta2|[v1.0.2-beta-1](https://github.com/TreeWall/TouMiraTreeWallMod/releases/tag/v1.0.2-beta-1)|
+|19.0.0|1.0.1-beta-1|1.7.9-beta1|[v1.0.1-beta-1](https://github.com/TreeWall/TouMiraTreeWallMod/releases/tag/v1.0.1-beta-1)|
 |17.4|1.0.0|1.7.1+|[v1.0.0](https://github.com/TreeWall/TouMiraTreeWallMod/releases/tag/v1.0.0)|
 
 
