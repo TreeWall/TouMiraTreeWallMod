@@ -6,7 +6,6 @@
 		CosmeticControl,
         SendChatNotif,
 
-        RunnerUpdateMoving,
 		SetRunnerSpeed,
 		AddPlayerSyringeInject,
 		RemovePlayerSyringeInject,

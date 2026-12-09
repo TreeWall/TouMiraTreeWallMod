@@ -31,10 +31,10 @@ namespace TreeWallMod.Roles.Imposter
 
         public CustomRoleConfiguration Configuration => new(this)
         {
-            IconTmp = TmpSpriteUtils.CreateSpriteAsset(TWRoleIcons.Marksman.LoadAsset(), "TreeWallMod.Role.Impostor.Sniper", 1.45f),
+            IconTmp = TmpSpriteUtils.CreateSpriteAsset(TWRoleIcons.Sniper.LoadAsset(), "TreeWallMod.Role.Impostor.Sniper", 1.45f),
             OptionsScreenshot = TouBanners.ImpostorRoleBanner,
             UseVanillaKillButton = false,
-            Icon = TWRoleIcons.Marksman
+            Icon = TWRoleIcons.Sniper
         };
     }
 }

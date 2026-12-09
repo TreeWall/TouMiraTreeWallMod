@@ -43,5 +43,7 @@ namespace TreeWallMod.Options.Roles.Crewmate
         [ModdedToggleOption("Comms disable speed")]
         public bool CommsSpeed { get; set; } = false;
 
+        [ModdedToggleOption("Extra Runner protection (BETA)")]
+        public bool EventProtection { get; set; } = false;
     }
 }

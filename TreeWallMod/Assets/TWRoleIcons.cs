@@ -15,5 +15,8 @@ namespace TreeWallMod.TWAssets
 
         // neutral
         public static LoadableAsset<Sprite> Marksman { get; } = new LoadableResourceAsset($"{ShortPath}.Marksman.png", TreeWallModPlugin.TWAssembly);
+
+        // impostor
+        public static LoadableAsset<Sprite> Sniper { get; } = new LoadableResourceAsset($"{ShortPath}.Sniper.png", TreeWallModPlugin.TWAssembly);
     }
 }
