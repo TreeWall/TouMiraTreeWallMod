@@ -51,9 +51,13 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
 
         public override bool Enabled(RoleBehaviour? role)
         {
-            var marksman = PlayerControl.LocalPlayer.GetRole<MarksmanRole>()!;
+            if (role == null)
+            {
+                return false;
+            }
+            var marksman = role as MarksmanRole;
 
-            return base.Enabled(role) && (marksman.UnlockedAbilities.Contains(MarksmanAbility.Vanish));
+            return base.Enabled(role) && (marksman!.UnlockedAbilities.Contains(MarksmanAbility.Vanish));
         }
 
         public override void ClickHandler()

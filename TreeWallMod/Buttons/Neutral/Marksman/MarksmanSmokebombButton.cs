@@ -1,12 +1,15 @@
-﻿using MiraAPI.GameOptions;
+﻿using AmongUs.GameOptions;
+using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Modifiers;
+using MiraAPI.Roles;
 using MiraAPI.Utilities;
 using MiraAPI.Utilities.Assets;
 using System.Linq;
 using TownOfUs.Buttons;
 using TreeWallMod.Modifiers.Neutral;
 using TreeWallMod.Options.Roles.Neutral;
+using TreeWallMod.Roles.Crewmate;
 using TreeWallMod.Roles.Neutral;
 using TreeWallMod.TWAssets;
 using UnityEngine;
@@ -29,9 +32,13 @@ namespace TreeWallMod.Buttons.Neutral.Marksman
 
         public override bool Enabled(RoleBehaviour? role)
         {
-            var marksman = PlayerControl.LocalPlayer.GetRole<MarksmanRole>()!;
+            if (role == null)
+            {
+                return false;
+            }
+            var marksman = role as MarksmanRole;
 
-            return base.Enabled(role) && marksman.UnlockedAbilities.Contains(MarksmanAbility.SmokeBomb);
+            return base.Enabled(role) && marksman!.UnlockedAbilities.Contains(MarksmanAbility.SmokeBomb);
         }
 
         protected override void OnClick()

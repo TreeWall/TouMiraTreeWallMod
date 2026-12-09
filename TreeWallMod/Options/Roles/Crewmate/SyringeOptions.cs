@@ -46,7 +46,7 @@ namespace TreeWallMod.Options.Roles.Crewmate
             "Minimum Crewmate required for injected Crewmate to be turned to Traitor",
             4, 0, 15, 1, MiraNumberSuffixes.None);
 
-        [ModdedEnumOption("After syringe injected crew fails to turn Traitor", typeof(SyringeTraitorFail), ["Nothing Happens", "Both Syringe And Target Die"])]
+        [ModdedEnumOption<SyringeTraitorFail>("After syringe injected crew fails to turn Traitor", ["Nothing Happens", "Both Syringe And Target Die"])]
         public SyringeTraitorFail syringeTraitorFail { get; set; } = SyringeTraitorFail.BothSyringeAndTargetDie;
     }
 

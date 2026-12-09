@@ -1,7 +1,7 @@
 This repo is an extension mod for [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) that adds new roles and modifiers.
 
 This mod requires Town of Us: Mira to be installed and is NOT for console versions of Among Us.
-This mod is only available for windows x86 steam
+This mod is only available for windows steam (may work on other platforms as well, but has not been tested)
 
 
 
@@ -17,17 +17,17 @@ An [Among Us](https://store.steampowered.com/app/945360/Among_Us/) mod that adds
 
 
 
-### **Runner**
+### **Runner - Crewmate Protective**
 
 
 
-The Runner is a Crewmate Protective role that cannot be killed while they are running (for at least 1 second) in their Caffeinated state (can be changed from the options).
+The Runner is a Crewmate Protective role that cannot be interacted with while they are running and cannot be killed using kill buttons in their Caffeinated state (can be changed from the options).
 
 This Role cannot be guessed.
 
 
 
-### **Syringe**
+### **Syringe - Crewmate Power**
 
 
 
@@ -47,7 +47,7 @@ Note: This role can never become [Traitor](https://au-avengers.github.io/docs.to
 
 
 
-### **Psychic**
+### **Psychic - Crewmate Killing**
 
 
 
@@ -57,7 +57,35 @@ The Psychic can guess any Killer, even Crewmates.
 
 
 
-### **Marksman**
+### **Captain - Crewmate Support**
+
+
+
+The Captain is a Crewmate Support Role whose name is GREEN after revealing themselves. The Captain needs to complete a set number of tasks or wait for a set number of meetings to reveal themselves (according to settings). The Captain can Motivate Crewmates after Revealing their role as well.
+
+
+
+
+
+
+
+
+
+### **Sniper - Impostor Killing**
+
+
+
+The Sniper is a Impostor Killing role that can choose the Player they wanna kill from long distances. While killing, the Sniper's tongue will be visible to everyone even through walls and the Sniper's Target can dodge the tongue by getting out of the tongue's way
+
+
+
+
+
+
+
+
+
+### **Marksman - Neutral Killing**
 
 
 
@@ -153,6 +181,7 @@ You can stretch.
 ## Asset credits
 
 * [@AtonyGit](https://github.com/AtonyGit)/[Town Of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) : Syringe Role icon and Button
+* Captain Role Intro from [floraphonic](https://www.floraphonic.com/) downloaded from pixabay
 
 
 

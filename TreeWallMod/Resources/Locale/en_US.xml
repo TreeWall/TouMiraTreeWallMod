@@ -14,14 +14,16 @@
 	<string name="DiedToSyringeSued">Sued</string>
 	<string name="DiedToMarksman">Suppressed</string>
 	<string name="DiedToMarksmanMisguess">Misguessed</string>
+	<string name="DiedToSniperSniped">Sniped</string>
 	
+	<!-- Crewmate -->
     <!-- Runner - Crewmate Protective -->
 	<string name="TreeWallMod.Role.Runner">Runner</string>
 	<string name="TreeWallMod.Role.Runner.IntroBlurb">You can Run :D</string>
 	<string name="TreeWallMod.Role.Runner.TabDescription">Avoid dying by running but beware of comms.[nl]Use [b]Caffeine[/b] to boost yourself.</string>
 	
     <!-- Runner Wiki -->
-	<string name="TreeWallMod.Role.Runner.WikiDescription">This guy Runs</string>
+	<string name="TreeWallMod.Role.Runner.WikiDescription">This guy Runs. When running, no one can interact with you or kill you (fully works with the BETA setting enabled)</string>
 	<string name="TreeWallMod.Role.RunnerCaffeine">Caffeine</string>
 	<string name="TreeWallMod.Role.RunnerCaffeine.WikiDescription">Drink Caffeine to ∷⚍リ</string>
 
@@ -37,7 +39,7 @@
 
 	<!-- Syringe - Crewmate Power -->
 	<string name="TreeWallMod.Role.Syringe">Syringe</string>
-	<string name="TreeWallMod.Role.Syringe.IntroBlurb">Cure the Imposters with your needle</string>
+	<string name="TreeWallMod.Role.Syringe.IntroBlurb">Cure the Killers with your needle</string>
 	<string name="TreeWallMod.Role.Syringe.TabDescription">Inject someone, if they kill anyone, they get "cured"</string>
 
 	<!-- Syringe Wiki -->
@@ -45,7 +47,32 @@
 	<string name="TreeWallMod.Role.SyringeInject">Inject</string>
 	<string name="TreeWallMod.Role.SyringeInject.WikiDescription">Inject a player. If they're a Evil Doer, kill them when the Evil Doer kills anyone. If they're Crew, either you die along with them, they become a Traitor, or nothing happens</string>
 
+	<!-- Captain - Crewmate Support -->
+	<string name="TreeWallMod.Role.Captain">Captain</string>
+	<string name="TreeWallMod.Role.Captain.IntroBlurb">HIS NAME IS GREEN</string>
+	<string name="TreeWallMod.Role.Captain.TabDescription">Reveal yourself to let everyone knows that you're the Captain!</string>
 
+	<!-- Captain Wiki -->
+	<string name="TreeWallMod.Role.Captain.WikiDescription">The Captain is a Crewmate Support Role whose name is GREEN after revealing themselves. The Captain needs to complete a set number of tasks or wait for a set number of meetings to reveal themselves (according to settings). The Captain can Motivate Crewmates after Revealing their role as well.</string>
+	<string name="TreeWallMod.Role.CaptainReveal">Reveal</string>
+	<string name="TreeWallMod.Role.CaptainReveal.WikiDescription">Use this during a Meeting to reveal yourself as the Captain to all the Players!</string>
+	<string name="TreeWallMod.Role.CaptainMotivate">Motivate</string>
+	<string name="TreeWallMod.Role.CaptainMotivate.WikiDescription">Motivate Players! (Sends Mira Approved messages to players!)</string>
+	
+	
+	
+	<!-- Impostor -->
+	<!-- Sniper - Impostor Killing -->
+	<string name ="TreeWallMod.Role.Sniper">Sniper</string>
+	<string name ="TreeWallMod.Role.Sniper.IntroBlurb">Snipe the crew</string>
+	<string name ="TreeWallMod.Role.Sniper.TabDescription">Choose a Player to kill [b]with your tongue[/b].[nl]However, your tongue will be visible to everyone and [nl]your target may be able to dodge.</string>
+	
+	<!-- Sniper Wiki-->
+	<string name="TreeWallMod.Role.Sniper.WikiDescription">The Sniper is a Impostor Killing role that can choose the Player they wanna kill from long distances. While killing, the Sniper's tongue will be visible to everyone even through walls and the Sniper's Target can dodge the tongue by getting out of the tongue's way</string>
+	
+	
+	
+	<!-- Neutral -->
 	<!-- Marksman - Neutral Killing -->
 	<string name="TreeWallMod.Role.Marksman">Marksman</string>
 	<string name="TreeWallMod.Role.Marksman.IntroBlurb">With each guess your power grows"</string>

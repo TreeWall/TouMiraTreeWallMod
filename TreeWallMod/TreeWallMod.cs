@@ -10,6 +10,9 @@ using Reactor;
 using Reactor.Networking;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
+using System.Reflection;
+using TownOfUs;
+using TownOfUs.Modules.Localization;
 using TreeWallMod.Modules;
 using TreeWallMod.Options;
 using UnityEngine;
@@ -39,14 +42,21 @@ namespace TreeWallMod
     false;
 #endif
 
+        public static Assembly TWAssembly { get; private set; }
+
         public Harmony Harmony { get; } = new(Id);
         public ConfigFile GetConfigFile() => Config;
+
+        public TreeWallModPlugin()
+        {
+            TWAssembly = typeof(TreeWallModPlugin).Assembly;
+        }
 
         public override void Load()
         {
             Harmony.PatchAll();
 
-            MiraLocaleManager.Register(Id);
+            MiraLocaleManager.Register(Id, Name, TWAssembly);
             ReactorCredits.Register("TreeWall Mod", Version, IsDevBuild || IsBetaBuild, ReactorCredits.AlwaysShow);
 
             if (IsDevBuild)
@@ -57,6 +67,12 @@ namespace TreeWallMod
 
                 guiObject.AddComponent<DebuggingWindow>();
             }
+
+            //Error("Listing Resources:- ");
+            //foreach (string resourceName in TWAssembly.GetManifestResourceNames())
+            //{
+            //    Warning($"{resourceName}");
+            //}
 
             Patches.ChangeSoundPatch.RegisterSwap("impostor_kill", () =>
             {

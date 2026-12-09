@@ -4,6 +4,7 @@ using MiraAPI.Events.Vanilla.Player;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Utilities;
+using System.Collections.Generic;
 using System.Linq;
 using TreeWallMod.Buttons.Crewmate;
 using TreeWallMod.Modules;
@@ -26,9 +27,10 @@ namespace TreeWallMod.Events.Crewmate
             }
 
             if (!MeetingHud.Instance &&
-                runner.RunnerMoves.Count > 0 && runner.RunnerMoves.MaxBy(move => move.Order).Moving &&
+                runner.LocalRunnerMoveData.Count > 0 && getAvgConclusion(runner.LocalRunnerMoveData) &&
                 (!OptionGroupSingleton<RunnerOptions>.Instance.CaffeineSave || runner.SpeedActive) &&
-                (!OptionGroupSingleton<RunnerOptions>.Instance.CommsEnabled || !TWHelpers.CommsActive()))
+                (!OptionGroupSingleton<RunnerOptions>.Instance.CommsEnabled || !TWHelpers.CommsActive()) &&
+                OptionGroupSingleton<RunnerOptions>.Instance.EventProtection)
             {
                 @event.Cancel();
 
@@ -54,6 +56,25 @@ namespace TreeWallMod.Events.Crewmate
                 ++button.UsesLeft;
                 button.SetUses(button.UsesLeft);
             }
+        }
+
+        private static bool getAvgConclusion(List<RunnerMoveData> runnerMoveDatas)
+        {
+            List<RunnerMoveData> ascendingList = runnerMoveDatas.OrderBy(data => data.Time).ToList();
+            float movingCount = 0f;
+            float totalTime = ascendingList.Last().Time - ascendingList.Last().Time;
+
+            float prevTime = ascendingList.First().Time;
+            foreach (var data in ascendingList)
+            {
+                float deltaTime = data.Time - prevTime;
+                prevTime = data.Time;
+                int factor = data.Moving ? 1 : -1;
+
+                movingCount += deltaTime*factor;
+            }
+
+            return movingCount > 0;
         }
     }
 }

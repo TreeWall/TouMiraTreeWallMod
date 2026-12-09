@@ -177,5 +177,11 @@ namespace TreeWallMod.Modules
                 target.RpcRemoveModifier<MarksmanSuppressedModifier>();
             }
         }
+
+        [MethodRpc((uint)TreeWallModRpcsEnum.CaptainMotivate)]
+        public static void RpcCaptainMotivate(this PlayerControl sender, string msg)
+        {
+            CaptainMotivate.Spawn(sender, msg);
+        }
     }
 }
