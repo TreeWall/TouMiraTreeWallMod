@@ -17,6 +17,7 @@ using TreeWallMod.Buttons.Imposter;
 using TreeWallMod.Options.Roles.Imposter;
 using TreeWallMod.Roles.Imposter;
 using UnityEngine;
+using static Rewired.Demos.CustomPlatform.MyPlatformControllerExtension;
 using Object = UnityEngine.Object;
 
 namespace TreeWallMod.Modules
@@ -30,12 +31,18 @@ namespace TreeWallMod.Modules
 		public readonly PlayerControl Source;
 		public readonly PlayerControl Target;
 		public readonly float Duration;
+		public PlayerControl? Killed { get; set; }
 
 		public static List<SniperTongue> Tongues { get; private set; } = new List<SniperTongue>();
 
-		public float GetPos()
+        public float GetPos()
 		{
 			return _position;
+		}
+
+		public PlayerControl GetKilledPlayer()
+		{
+			return Killed ?? Target;
 		}
 
 		private SniperTongue(GameObject gameObject, SpriteRenderer renderer, PlayerControl source, PlayerControl target, float duration)
@@ -180,8 +187,8 @@ namespace TreeWallMod.Modules
 				sourcePos = Source.GetTruePosition();
 				if (!fixedPos)
 				{
-                    targetPos = sourcePos + relPos;
-                }
+					targetPos = sourcePos + relPos;
+				}
 
 				float dist = Vector2.Distance(sourcePos, targetPos) / _renderer.sprite.bounds.size.y;
 
@@ -208,29 +215,31 @@ namespace TreeWallMod.Modules
 					{
 						var players = Helpers.GetClosestPlayers(targetPos, 0.3f).Where(
 							plr => !plr.HasDied() && !plr.AmOwner &&
-								   !plr.IsImpostorAligned() && !plr.IsLoverWithPlayer(PlayerControl.LocalPlayer) &&
-								   (plr.HasModifier<DisabledModifier>(mod => mod.CanBeInteractedWith && mod.IsConsideredAlive) ||
-									!plr.HasModifier<DisabledModifier>()));
+								!plr.IsImpostorAligned() && !plr.IsLoverWithPlayer(PlayerControl.LocalPlayer) &&
+								(plr.HasModifier<DisabledModifier>(mod => mod.CanBeInteractedWith && mod.IsConsideredAlive) ||
+								!plr.HasModifier<DisabledModifier>()));
 						var players2 = TWHelpers.GetClosestPlayersInLine(Source.GetTruePosition(), targetPos, 0.1f).Where(
 							plr => !plr.HasDied() && !plr.AmOwner &&
 								!plr.IsImpostorAligned() && !plr.IsLoverWithPlayer(PlayerControl.LocalPlayer) &&
 								(plr.HasModifier<DisabledModifier>(mod => mod.CanBeInteractedWith && mod.IsConsideredAlive) ||
 								!plr.HasModifier<DisabledModifier>()));
 
-                        if (players.Contains(Target) && !Target.HasDied())
+						if (players.Contains(Target) && !Target.HasDied())
 						{
-							Source.RpcSpecialMurder(Target, teleportMurderer: false, causeOfDeath: "SniperSniped");
-							Warning("Killed by circle");
-						}
+                            RpcSniperTongueSetKilled(Source, Target, Target);
+                            Source.RpcSpecialMurder(Target, teleportMurderer: false, causeOfDeath: "SniperSniped");
+                        }
 						else if (players2.Contains(Target) && !Target.HasDied())
 						{
+                            RpcSniperTongueSetKilled(Source, Target, Target);
                             Source.RpcSpecialMurder(Target, teleportMurderer: false, causeOfDeath: "SniperSniped");
-							Warning("Killed by line");
                         }
 						else if (players.Count() > 0)
 						{
-							Source.RpcSpecialMurder(players.Random()!, teleportMurderer: false, causeOfDeath: "SniperSniped");
-						}
+							var toKill = players.Random()!;
+                            RpcSniperTongueSetKilled(Source, Target, toKill);
+                            Source.RpcSpecialMurder(toKill, teleportMurderer: false, causeOfDeath: "SniperSniped");
+                        }
 						else if (players.Count() == 0)
 						{
 							Warning("No players to kill");
@@ -249,6 +258,21 @@ namespace TreeWallMod.Modules
 
 			Destroy();
 		}
+
+		[MethodRpc((uint)TreeWallModRpcsEnum.SniperTongueSetKilled)]
+		public static void RpcSniperTongueSetKilled(PlayerControl source, PlayerControl target, PlayerControl killed)
+		{
+			var tongue = Tongues.FirstOrDefault(t => t.Source == source && t.Target == target);
+
+			if (tongue == null)
+			{
+				Error("Could not find tongue");
+				return;
+			}
+
+            tongue.Killed = killed;
+			Warning($"Set Killed to {killed.name}!");
+        }
 
 		public void Destroy()
 		{

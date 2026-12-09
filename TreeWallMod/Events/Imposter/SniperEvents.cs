@@ -22,7 +22,11 @@ namespace TreeWallMod.Events.Imposter
 				return;
 			}
 
-			var tongue = SniperTongue.Tongues.FirstOrDefault(t => t.Source == @event.Source && t.Target == @event.Target);
+			var tongue = SniperTongue.Tongues.FirstOrDefault(t => t.Source == @event.Source && t.GetKilledPlayer() == @event.Target);
+			foreach (SniperTongue ton in SniperTongue.Tongues)
+			{
+				Warning(ton.GetKilledPlayer().name);
+			}
 
 			if (tongue == null)
 			{

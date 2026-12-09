@@ -15,6 +15,7 @@
 		WEEEStrech,
 		SniperTongue,
 		SniperDragBody,
+		SniperTongueSetKilled,
 		CaptainReveal,
 		CaptainMotivate
 	}
