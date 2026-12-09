@@ -1,5 +1,6 @@
 ﻿using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.Attributes;
+using MiraAPI.GameOptions.OptionTypes;
 using TreeWallMod.Roles.Imposter;
 
 namespace TreeWallMod.Options.Roles.Imposter
@@ -13,5 +14,13 @@ namespace TreeWallMod.Options.Roles.Imposter
 
         [ModdedToggleOption("Drag body")]
         public bool DragBody { get; set; } = true;
+
+        [ModdedToggleOption("Get reduced cooldown if sniper misses")]
+        public bool ReducedCdToggle { get; set; } = false;
+
+        public ModdedNumberOption ReducedCd { get; } = new("Reduced Cooldown", 10f, 5f, 60f, 5f, MiraAPI.Utilities.MiraNumberSuffixes.Seconds)
+        {
+            Visible = () => OptionGroupSingleton<SniperOptions>.Instance.ReducedCdToggle
+        };
     }
 }

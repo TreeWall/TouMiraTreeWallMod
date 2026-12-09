@@ -1,9 +1,11 @@
 ﻿using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
+using MiraAPI.Modifiers;
 using Reactor.Utilities;
 using System.Collections;
 using System.Linq;
+using TownOfUs.Modifiers.Game.Universal;
 using TreeWallMod.Modules;
 using TreeWallMod.Options.Roles.Imposter;
 using TreeWallMod.Roles.Imposter;
@@ -17,7 +19,8 @@ namespace TreeWallMod.Events.Imposter
 		public static void AfterMurderEventHandler(AfterMurderEvent @event)
 		{
 			if (!@event.Source.IsRole<SniperRole>() || MeetingHud.Instance || 
-				@event.DeadBody == null || !OptionGroupSingleton<SniperOptions>.Instance.DragBody)
+				@event.DeadBody == null || !OptionGroupSingleton<SniperOptions>.Instance.DragBody ||
+				MiscUtils.PlayerById(@event.DeadBody.ParentId).HasModifier<ImmovableModifier>())
 			{
 				return;
 			}

@@ -1,4 +1,5 @@
 ﻿using MiraAPI.GameOptions;
+using MiraAPI.Hud;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
 using MiraAPI.Utilities;
@@ -16,6 +17,7 @@ using TownOfUs.Networking;
 using TreeWallMod.Buttons.Imposter;
 using TreeWallMod.Options.Roles.Imposter;
 using TreeWallMod.Roles.Imposter;
+using TreeWallMod.TWAssets;
 using UnityEngine;
 using static Rewired.Demos.CustomPlatform.MyPlatformControllerExtension;
 using Object = UnityEngine.Object;
@@ -247,6 +249,16 @@ namespace TreeWallMod.Modules
 							foreach (var plr in players)
 							{
 								Warning($"{plr.name} HasDied: {plr.HasDied()} IsOwner: {plr.AmOwner} Imposter?: {plr.IsImpostorAligned()} Lover?: {plr.IsLover()}");
+							}
+
+							var notif1 = Helpers.CreateAndShowNotification("Your tongue Missed!", 
+								Color.yellow, new Vector3(0f, 1f, -20f), spr: TWRoleIcons.SmallSniper.LoadAsset());
+							notif1.AdjustNotification();
+
+							if (OptionGroupSingleton<SniperOptions>.Instance.ReducedCdToggle)
+							{
+								var button = CustomButtonSingleton<SniperKillButton>.Instance;
+								button.SetTimer(OptionGroupSingleton<SniperOptions>.Instance.ReducedCd.Value);
 							}
 
 						}
