@@ -68,11 +68,11 @@ namespace TreeWallMod
                 guiObject.AddComponent<DebuggingWindow>();
             }
 
-            Error("Listing Resources:- ");
-            foreach (string resourceName in TWAssembly.GetManifestResourceNames())
-            {
-                Warning($"{resourceName}");
-            }
+            //Error("Listing Resources:- ");
+            //foreach (string resourceName in TWAssembly.GetManifestResourceNames())
+            //{
+            //    Warning($"{resourceName}");
+            //}
 
             Patches.ChangeSoundPatch.RegisterSwap("impostor_kill", () =>
             {
