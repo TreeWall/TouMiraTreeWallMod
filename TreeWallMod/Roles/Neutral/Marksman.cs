@@ -361,9 +361,9 @@ namespace TreeWallMod.Roles.Neutral
 
 				reportBuilder.AppendLine($"{target.name} can be:");
 
-				var roles = MiscUtils.GetPotentialRoles().Where(x => (x is not IUnguessable) && !x.IsDead && CustomRoleUtils.CanSpawnOnCurrentMode(x) && x != role).ToList();
+				var roles = MiscUtils.GetPotentialRoles().Where(x => (x is not IUnguessable) && CustomRoleUtils.CanSpawnOnCurrentMode(x) && x.Role != role.Role).ToList();
 
-				var allRoles = MiscUtils.AllRoles.Where(x => (x is not IUnguessable) && !x.IsDead && CustomRoleUtils.CanSpawnOnCurrentMode(x)).Where(x => x is IGuessable && !roles.Contains(x)).ToList();
+				var allRoles = MiscUtils.AllRoles.Where(x => (x is not IUnguessable) && CustomRoleUtils.CanSpawnOnCurrentMode(x)).Where(x => x is IGuessable && !roles.Contains(x) && x.Role != role.Role).ToList();
 				if (allRoles.Count > 0)
 				{
 					foreach (var addedRole in allRoles)
