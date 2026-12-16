@@ -394,10 +394,12 @@ namespace TreeWallMod.Roles.Neutral
 			}
 		}
 
-		public int IncorrectGuesses { get; set; } = 0;
+		public int FTIncorrectGuesses { get; set; } = 0;
+		public int STIncorrectGuesses { get; set; } = 0;
 		public override void OnMeetingStart()
 		{
-			IncorrectGuesses = 0;
+            FTIncorrectGuesses = 0;
+            STIncorrectGuesses = 0;
 			RoleBehaviourStubs.OnMeetingStart(this);
 
 			var meeting = MeetingHud.Instance;
@@ -713,14 +715,20 @@ namespace TreeWallMod.Roles.Neutral
 
 				if (victim == Player)
 				{
-					IncorrectGuesses++;
-
-					if ((firstTarget == null || targetId !=  firstTarget.PlayerId) &&
-						(secondTarget == null || targetId != secondTarget.PlayerId) ||
-						(IncorrectGuesses - (opts.MisguessAvailable ? 1 : 0) > 0))
+					if (firstTarget != null && targetId == firstTarget.PlayerId && opts.MisguessAvailable && FTIncorrectGuesses == 0)
+					{
+						FTIncorrectGuesses++;
+                        Coroutines.Start(MiscUtils.CoFlash(TownOfUsColors.Impostor));
+                    }
+					else if (secondTarget != null && targetId == secondTarget.PlayerId && opts.MisguessAvailable && STIncorrectGuesses == 0)
+					{
+						STIncorrectGuesses++;
+                        Coroutines.Start(MiscUtils.CoFlash(TownOfUsColors.Impostor));
+                    }
+					else
 					{
 						var notifDeath1 = Helpers.CreateAndShowNotification(
-							"That was an incorrect Guess NOW DIE",
+							"That was an incorrect Guess",
 							Color.red, new Vector3(0f, 1f, -20f), spr: TWNeutAssets.MarksmanDiscoverSprite.LoadAsset());
 
 						notifDeath1.AdjustNotification();
@@ -732,11 +740,11 @@ namespace TreeWallMod.Roles.Neutral
 						return;
 					}
 
-					var notif2 = Helpers.CreateAndShowNotification(
-						$"That was an incorrect Guess, Incorrect Guesses Left: {(opts.MisguessAvailable ? 1 : 0) - IncorrectGuesses}",
-						Color.white, new Vector3(0f, 1f, -20f), spr: TWNeutAssets.MarksmanDiscoverSprite.LoadAsset());
+					//var notif2 = Helpers.CreateAndShowNotification(
+					//	$"That was an incorrect Guess, Incorrect Guesses Left: {(opts.MisguessAvailable ? 1 : 0) - IncorrectGuesses}",
+					//	Color.white, new Vector3(0f, 1f, -20f), spr: TWNeutAssets.MarksmanDiscoverSprite.LoadAsset());
 
-					notif2.AdjustNotification();
+					//notif2.AdjustNotification();
 
 					shapeMenu.Close();
 					return;
@@ -891,7 +899,11 @@ namespace TreeWallMod.Roles.Neutral
 
 		public bool IsModifierApplicable(BaseModifier modifier)
 		{
-			return modifier is not AssassinModifier;
+			bool ret = 
+				modifier is not AssassinModifier &&
+                modifier is not DoubleShotModifier;
+
+			return ret;
 		}
 
 		// Warping code mostly copy pasted from TOU: M Transporter code
