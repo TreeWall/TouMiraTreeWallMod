@@ -76,7 +76,7 @@
 	<!-- Marksman - Neutral Killing -->
 	<string name="TreeWallMod.Role.Marksman">Marksman</string>
 	<string name="TreeWallMod.Role.Marksman.IntroBlurb">With each guess your power grows"</string>
-	<string name="TreeWallMod.Role.Marksman.TabDescription">Discover Players and guess them correctly during meetings to gain new abilities.[nl]Kill everyone to win!</string>
+	<string name="TreeWallMod.Role.Marksman.TabDescription">Discover Players and guess them correctly during[nl]meetings to gain new abilities.[nl]Kill everyone to win!</string>
 
 	<!-- Marksman Wiki -->
 	<string name="TreeWallMod.Role.Marksman.WikiDescription">The Marksman is a Neutral Killing Role that can Discover players and guess them correctly during meetings to gain new abilities. Needs to be the last killer standing to win</string>

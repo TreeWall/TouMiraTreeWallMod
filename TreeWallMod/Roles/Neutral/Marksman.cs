@@ -19,6 +19,7 @@ using TownOfUs;
 using TownOfUs.Interfaces;
 using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Crewmate;
+using TownOfUs.Modifiers.Game.Alliance;
 using TownOfUs.Modifiers.Game.Assailant;
 using TownOfUs.Modifiers.Game.Universal;
 using TownOfUs.Modules;
@@ -45,14 +46,48 @@ namespace TreeWallMod.Roles.Neutral
 		public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
 		public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 		public DoomableType DoomHintType => DoomableType.Insight;
-        public override bool IsAffectedByComms => false;
+		public override bool IsAffectedByComms => false;
 
-        public string GetAdvancedDescription()
+		public string GetAdvancedDescription()
 		{
 			return
 				MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}.WikiDescription") +
 				MiscUtils.AppendOptionsText(GetType());
 		}
+
+		public void InitialSetup()
+		{
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanSharpenedBladeSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.SharpenedBlade", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanSmokeBombSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Smokebomb", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanWarpSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Warp", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(LegacyAssets.IsLegacy ? LegacyImpAssets.SwoopSprite : TouImpAssets.SwoopSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Vanish", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanDismantleSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Dismantle", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanSuppressedSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Suppressor", 1.45f);
+			TmpSpriteUtils.CreateSpriteAsset(TWNeutAssets.MarksmanDiscoverSprite,
+				"TreeWallMod.Role.Neutral.Marksman.Ui.Dualscover", 1.45f);
+		}
+
+		private static string[] _uiSprites =
+		[
+			"TreeWallMod.Role.Neutral.Marksman.Ui.SharpenedBlade",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Smokebomb",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Warp",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Vanish",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Dismantle",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Suppressor",
+			"TreeWallMod.Role.Neutral.Marksman.Ui.Dualscover"
+		];
+
+		private static string GetIcon(string name)
+		{
+            return $"<sprite name=\"{name}\">";
+        }
 
 		[HideFromIl2Cpp]
 		public List<CustomButtonWikiDescription> Abilities
@@ -76,7 +111,7 @@ namespace TreeWallMod.Roles.Neutral
 						TWNeutAssets.MarksmanWarpSprite),
 					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Vanish", "Vanish"),
 						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Vanish.WikiDescription"),
-						TouImpAssets.SwoopSprite),
+						LegacyAssets.IsLegacy ? LegacyImpAssets.SwoopSprite : TouImpAssets.SwoopSprite),
 					new(MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dismantle", "Dismantle"),
 						MiraLocaleManager.Get($"TreeWallMod.Role.{IdPart}Dismantle.WikiDescription"),
 						TWNeutAssets.MarksmanDismantleSprite),
@@ -90,6 +125,112 @@ namespace TreeWallMod.Roles.Neutral
 
 				return abilities;
 			}
+		}
+
+		[HideFromIl2Cpp]
+		public StringBuilder SetTabText()
+		{
+			var stringB = new StringBuilder();
+			stringB.AppendLine(TownOfUsPlugin.Culture,
+				$"{RoleColor.ToTextColor()}{"You are The "}<b> {this.GetRoleName()}.</b></color>");
+			stringB.AppendLine(TownOfUsPlugin.Culture,
+				$"<size=60%>{MiraLocaleManager.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
+			stringB.Append("<size=70%>");
+			if (PlayerControl.LocalPlayer.HasModifier<EgotistModifier>())
+			{
+				stringB.AppendLine(TownOfUsPlugin.Culture, $"{MiraLocaleManager.Get($"TownOfUsMira.Role.{IdPart}.TabDescriptionEgo")}");
+			}
+			else
+			{
+				stringB.AppendLine(TownOfUsPlugin.Culture, $"{this.GetRoleLongDescription()}");
+			}
+
+			// Unlocked Abilities
+			List<(string, int)> abilities = new();
+
+			if (UnlockedAbilities.Contains(MarksmanAbility.SharpenedBlade))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[0])} Sharpened Blade", 18));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.SmokeBomb))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[1])} Smokebomb", 12));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.Warp))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[2])} Warp", 7));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.Vanish))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[3])} Vanish", 9));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.Dismantle))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[4])} Dismantle", 12));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.Supressor))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[5])} Supressor", 12));
+			}
+			if (UnlockedAbilities.Contains(MarksmanAbility.Dualscover))
+			{
+				abilities.Add(($"{GetIcon(_uiSprites[6])} Dualscover", 13));
+			}
+
+			string abilities2 = "";
+			int currentLength = 0;
+
+			foreach (var a in abilities)
+			{
+				if (currentLength + a.Item2 > 40)
+				{
+					abilities2 += "\n";
+					currentLength = 0;
+				}
+
+				abilities2 += a.Item1 + ", ";
+				currentLength += a.Item2 + 2;
+			}
+
+			if (abilities2 == "") abilities2 = "None";
+            else
+            {
+                abilities2 = abilities2.Substring(0, abilities2.Length-2);
+            }
+
+            stringB.Append(TownOfUsPlugin.Culture, $"\nUnlocked Abilities:\n<b>{abilities2}</b>\n");
+
+			// Discovered Players
+			var discoverButton = CustomButtonSingleton<MarksmanDiscoverButton>.Instance;
+
+			string firstDiscovered = discoverButton.FirstTarget != null ? discoverButton.FirstTarget.name : "";
+			string secondDiscovered = discoverButton.SecondTarget != null ? discoverButton.SecondTarget.name : "";
+
+			string names = "";
+
+			if (firstDiscovered != "")
+			{
+				names += firstDiscovered;
+			}
+
+			if (secondDiscovered != "")
+			{
+				if (names == "")
+				{
+					names += secondDiscovered;
+				}
+				else
+				{
+					names += ", " + secondDiscovered;
+				}
+			}
+
+			if (names != "")
+			{
+				stringB.Append(TownOfUsPlugin.Culture, $"\n Discovered Players: <b>{names}</b>");
+			}
+
+			return stringB;
 		}
 
 		public CustomRoleConfiguration Configuration => new(this)
@@ -623,7 +764,14 @@ namespace TreeWallMod.Roles.Neutral
 						Player.RpcMeetingMurder(victim, MeetingAnimation.PlayerNameplateAnimation, CustomTouMurderRpcs.GetRandomMeetingAnim(DeathAnimType.Nameplate),
 							causeOfDeath: "Marksman");
 					}
-					for (int i = 0; i < opts.AbilitiesEachGuess; i++) { AddAbility(victim); }
+
+					var abilityChooseButton = CustomButtonSingleton<MarksmanChooseAbilityButton>.Instance;
+
+					if (abilityChooseButton != null)
+					{
+						abilityChooseButton.UsesLeft += (int)opts.AbilitiesEachGuess;
+						abilityChooseButton.SetUses(abilityChooseButton.UsesLeft);
+					}
 
 					meetingMenu?.HideSingle(targetId);
 				}
