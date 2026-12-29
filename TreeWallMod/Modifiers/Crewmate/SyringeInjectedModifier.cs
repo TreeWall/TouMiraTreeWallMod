@@ -98,7 +98,7 @@ namespace TreeWallMod.Modifiers.Crewmate
 
         public override void OnDeath(DeathReason reason)
         {
-            ModifierComponent!.RemoveModifier(this);
+            RemoveSelf();
         }
 
         public static void UpdateSyringe(PlayerControl target, PlayerControl syringe)

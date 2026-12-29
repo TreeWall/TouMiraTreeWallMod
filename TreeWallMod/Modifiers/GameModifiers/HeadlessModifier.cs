@@ -135,7 +135,7 @@ namespace TreeWallMod.Modifiers.GameModifers
         {
             if (Dead)
             {
-                ModifierComponent!.RemoveModifier(this);
+                RemoveSelf();
             }
         }
     }

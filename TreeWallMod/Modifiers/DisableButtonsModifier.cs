@@ -17,7 +17,7 @@ namespace TreeWallMod.Modifiers
 
         public override void OnMeetingStart()
         {
-            ModifierComponent!.RemoveModifier(this);
+            RemoveSelf();
         }
 
         public override void FixedUpdate()
