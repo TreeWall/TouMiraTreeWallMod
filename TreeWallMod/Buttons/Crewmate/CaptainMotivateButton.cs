@@ -53,7 +53,8 @@ namespace TreeWallMod.Buttons.Crewmate
 			"Framing Crewmates is not Mira Approved!",
 			"Friendship is not meant to be crushed!",
             "The crew is the most valuable resource we have!\nBesides the ore+, the raw materials of the ship and this clipboard",
-            "Only use Mira approved ammunitions!"
+            "Only use Mira approved ammunitions!",
+			"Never tie on the final 6!"
         };
 
 		public static List<string> PhrasesSkeld = new List<string>{

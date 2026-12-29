@@ -70,14 +70,31 @@ namespace TreeWallMod.Events.Neutral
             }
         }
 
+        //[RegisterEvent]
+        //public static void AfterMarksmanSuppresedModifierPlayerMurderHandler(AfterMurderEvent @event)
+        //{
+        //    if (@event.Target.AmOwner && MeetingHud.Instance
+        //        && @event.Target.TryGetModifier<MarksmanSuppressedModifier>(out var marksmanSuppressedModifier) &&
+        //        marksmanSuppressedModifier.Killer != @event.Source)
+        //    {
+        //        PlayerControl.LocalPlayer.RpcRemoveModifier<MarksmanSuppressedModifier>();
+        //    }
+        //}
+
         [RegisterEvent]
-        public static void AfterMarksmanSuppresedModifierPlayerMurderHandler(AfterMurderEvent @event)
+        public static void VoteMarksmanSuppressedEvent(CheckForEndVotingEvent @event)
         {
-            if (@event.Target.AmOwner && MeetingHud.Instance
-                && @event.Target.TryGetModifier<MarksmanSuppressedModifier>(out var marksmanSuppressedModifier) &&
-                marksmanSuppressedModifier.Killer != @event.Source)
+            if (!@event.IsVotingComplete)
             {
-                PlayerControl.LocalPlayer.RpcRemoveModifier<MarksmanSuppressedModifier>();
+                return;
+            }
+
+            var suppressedPlayers = PlayerControl.AllPlayerControls.ToArray().Where(x => x.HasModifier<MarksmanSuppressedModifier>());
+
+            foreach (var plr in suppressedPlayers)
+            {
+                plr.GetVoteData().Votes.Clear();
+                plr.GetVoteData().VotesRemaining = 0;
             }
         }
 

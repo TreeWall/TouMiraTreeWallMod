@@ -1,8 +1,14 @@
-﻿using MiraAPI.Networking;
+﻿using MiraAPI.Events;
+using MiraAPI.Events.Vanilla.Meeting.Voting;
+using MiraAPI.Modifiers;
+using MiraAPI.Networking;
 using MiraAPI.Utilities;
+using Reactor.Networking.Attributes;
 using Reactor.Utilities.Attributes;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using TreeWallMod.Modifiers.Neutral;
 using TreeWallMod.Options.Modifiers;
 using TreeWallMod.Roles.Crewmate;
 using TreeWallMod.Roles.Neutral;
@@ -56,7 +62,7 @@ namespace TreeWallMod.Modules
 					HeadlessPlayer.Spawn(PlayerControl.LocalPlayer, idleAnim: TWAssets.TWAssets.HeadlessIdleAnim.LoadAsset(), walkAnim: TWAssets.TWAssets.HeadlessWalkAnim.LoadAsset());
 				}
 			}
-			if (GUILayout.Button("AddStrechComponent") && TutorialManager.InstanceExists)
+			if (GUILayout.Button("Add Debugging Component"))
 			{
 				PlayerControl.LocalPlayer.gameObject.AddComponent<DebugWrapper>();
 			}
@@ -105,6 +111,10 @@ namespace TreeWallMod.Modules
 					Warning(plr.name);
 				}
             }
+			if (GUILayout.Button("Add suppressed Modifier"))
+			{
+				PlayerControl.LocalPlayer.AddModifier<MarksmanSuppressedModifier>(PlayerControl.LocalPlayer);
+			}
 
 			GUI.DragWindow();
 		}

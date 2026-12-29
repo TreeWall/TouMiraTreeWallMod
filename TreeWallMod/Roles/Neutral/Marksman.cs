@@ -740,12 +740,6 @@ namespace TreeWallMod.Roles.Neutral
 						return;
 					}
 
-					//var notif2 = Helpers.CreateAndShowNotification(
-					//	$"That was an incorrect Guess, Incorrect Guesses Left: {(opts.MisguessAvailable ? 1 : 0) - IncorrectGuesses}",
-					//	Color.white, new Vector3(0f, 1f, -20f), spr: TWNeutAssets.MarksmanDiscoverSprite.LoadAsset());
-
-					//notif2.AdjustNotification();
-
 					shapeMenu.Close();
 					return;
 				}
@@ -765,8 +759,10 @@ namespace TreeWallMod.Roles.Neutral
 
 					if (UnlockedAbilities.Contains(MarksmanAbility.Supressor))
 					{
-						victim.RpcAddModifier<MarksmanSuppressedModifier>(Player);
-					}
+                        victim.RpcAddModifier<MarksmanSuppressedModifier>(Player);
+                        //Player.RpcMeetingMurder(victim, MeetingAnimation.None, causeOfDeath: "Marksman");
+                        Coroutines.Start(MiscUtils.CoFlash(Color.green));
+                    }
 					else
 					{
 						Player.RpcMeetingMurder(victim, MeetingAnimation.PlayerNameplateAnimation, CustomTouMurderRpcs.GetRandomMeetingAnim(DeathAnimType.Nameplate),

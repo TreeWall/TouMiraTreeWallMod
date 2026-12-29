@@ -89,11 +89,6 @@ namespace TreeWallMod.Modules
         [MethodRpc((uint)TreeWallModRpcsEnum.MarksmanSuppressedComplete)]
         public static void RpcMarksmanSuppressedComplete(this PlayerControl target, MarksmanSuppressedModifier marksmanSuppressedMod)
         {
-            //if (!target.TryGetModifier<MarksmanSuppressedModifier>(out var marksmanSuppressedMod))
-            //{
-            //	return;
-            //}
-
             var source = marksmanSuppressedMod.Killer;
 
             var murderResultFlags2 = marksmanSuppressedMod.murderResultFlags | MurderResultFlags.DecisionByHost;
@@ -104,14 +99,6 @@ namespace TreeWallMod.Modules
             {
                 return;
             }
-
-            //GameHistory.UpdatePlayerDeathData(target.PlayerId, MiraLocaleManager.Get($"DiedToMarksman"), 0,
-            //    HudManagerHelper.Instance.CurrentRound, (!MeetingHud.Instance && !ExileController.Instance)
-            //        ? DeathHandlerOverride.SetTrue
-            //        : DeathHandlerOverride.SetFalse,
-            //    MiraLocaleManager.Get("DiedByStringBasic").Replace("<player>", source.Data.PlayerName),
-            //    lockInfo: DeathHandlerOverride.SetTrue,
-            //    playerState: StoredPlayerState.Dead);
 
             GameHistory.UpdatePlayerDeathData(target.PlayerId, MiraLocaleManager.Get($"DiedToMarksman"), 0,
                 HudManagerHelper.Instance.CurrentRound, DeathHandlerOverride.SetTrue,
@@ -172,10 +159,10 @@ namespace TreeWallMod.Modules
                 marksmanSuppressedMod.VoteArea.SetDead(false);
             }
 
-            if (PlayerControl.LocalPlayer.IsHost())
-            {
-                target.RpcRemoveModifier<MarksmanSuppressedModifier>();
-            }
+            //if (PlayerControl.LocalPlayer.IsHost())
+            //{
+            //    target.RpcRemoveModifier<MarksmanSuppressedModifier>();
+            //}
         }
 
         [MethodRpc((uint)TreeWallModRpcsEnum.CaptainMotivate)]
